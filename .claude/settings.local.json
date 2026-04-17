@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export PATH=\"$GRAPHIFY_PATH:$PATH\")",
+      "Bash(graphify --version)",
+      "Bash(graphify --help)",
+      "Bash(export PATH=\"C:/Users/salam/AppData/Local/Programs/Python/Python312/Scripts:$PATH\")",
+      "Bash(graphify install:*)",
+      "Bash(npm init:*)",
+      "Bash(mkdir -p assets raw_analytics output scripts)",
+      "Bash(npm install:*)",
+      "Bash(node --check 'D:/workspace/morph posts/__TRACKED_VAR__')",
+      "Skill(update-config)",
+      "Bash(python3 -c \"import json,os; f='graphify-out/GRAPH_REPORT.md'; c=open\\(f\\).read\\(\\) if os.path.exists\\(f\\) else None; msg='[GRAPHIFY KNOWLEDGE GRAPH MEMORY] '+c if c else '[SYSTEM NOTE: No Knowledge Graph found. Run: node scripts/fetchAnalytics.js then /graphify ./raw_analytics]'; print\\(json.dumps\\({'hookSpecificOutput':{'hookEventName':'PreToolUse','additionalContext':msg}}\\)\\)\")",
+      "Bash(python -c \"import json,os; f='graphify-out/GRAPH_REPORT.md'; c=open\\(f\\).read\\(\\) if os.path.exists\\(f\\) else None; msg='[GRAPHIFY KNOWLEDGE GRAPH MEMORY] '+c if c else '[SYSTEM NOTE: No Knowledge Graph found. Run: node scripts/fetchAnalytics.js then /graphify ./raw_analytics]'; print\\(json.dumps\\({'hookSpecificOutput':{'hookEventName':'PreToolUse','additionalContext':msg}}\\)\\)\")",
+      "Bash(mkdir -p \"D:/workspace/morph posts/solutions/.claude\")",
+      "Bash(mkdir -p \"D:/workspace/morph posts/studio/.claude\")",
+      "Bash(node -e ':*)",
+      "Bash(npx jest:*)",
+      "Bash(node runPipeline.js --subject \"Linguistic Test\" --dry-run)",
+      "Bash(node:*)"
+    ]
+  }
+}

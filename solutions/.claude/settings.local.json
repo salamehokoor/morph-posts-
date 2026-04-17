@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node scripts/render.js)",
+      "Bash(node scripts/pushToFirebase.js)"
+    ]
+  }
+}

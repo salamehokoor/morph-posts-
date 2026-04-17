@@ -1,0 +1,130 @@
+{
+  "version": "10.0",
+  "system_entropy": 0.8,
+  "mode": "RESEARCH",
+  "lowSignalWarning": true,
+  "contexts": {
+    "active": {
+      "alpha_sum": 10,
+      "beta_sum": 10
+    }
+  },
+  "strategy_pool": [
+    {
+      "id": "strat-001",
+      "name": "Identity Threat — Ruthless — Cinematic Spotlight",
+      "hook_formula": "Identity Threat",
+      "tone": "Ruthless",
+      "visual_theme": "Cinematic Spotlight",
+      "alpha": 2,
+      "beta": 2,
+      "is_experiment": false,
+      "created_at": "2026-04-12T00:00:00.000Z",
+      "run_count": 0,
+      "last_used": null
+    },
+    {
+      "id": "strat-002",
+      "name": "Market Obsolescence — Cinematic — Theatrical Void",
+      "hook_formula": "Market Obsolescence",
+      "tone": "Cinematic",
+      "visual_theme": "Theatrical Void",
+      "alpha": 2,
+      "beta": 2,
+      "is_experiment": false,
+      "created_at": "2026-04-12T00:00:00.000Z",
+      "run_count": 1,
+      "last_used": "2026-04-12T21:42:31.507Z"
+    },
+    {
+      "id": "strat-003",
+      "name": "Contrast Setup — Authority — Neon Lens",
+      "hook_formula": "Contrast Setup",
+      "tone": "Authority",
+      "visual_theme": "Neon Lens",
+      "alpha": 2,
+      "beta": 2,
+      "is_experiment": false,
+      "created_at": "2026-04-12T00:00:00.000Z",
+      "run_count": 1,
+      "last_used": "2026-04-13T20:08:56.760Z"
+    },
+    {
+      "id": "strat-004",
+      "name": "Damning Question — Ruthless — Director's Cut",
+      "hook_formula": "Damning Question",
+      "tone": "Ruthless",
+      "visual_theme": "Director's Cut",
+      "alpha": 2,
+      "beta": 2,
+      "is_experiment": false,
+      "created_at": "2026-04-12T00:00:00.000Z",
+      "run_count": 0,
+      "last_used": null
+    },
+    {
+      "id": "strat-005",
+      "name": "Hard Stat — Authority — Cinematic Spotlight",
+      "hook_formula": "Hard Stat",
+      "tone": "Authority",
+      "visual_theme": "Cinematic Spotlight",
+      "alpha": 2,
+      "beta": 2,
+      "is_experiment": false,
+      "created_at": "2026-04-12T00:00:00.000Z",
+      "run_count": 0,
+      "last_used": null
+    },
+    {
+      "id": "strat-60e1c040-89d2-4438-9d03-67e34a5f585f",
+      "hook_formula": "Hard Stat",
+      "tone": "Cinematic",
+      "visual_theme": "Theatrical Void",
+      "alpha": 2.8,
+      "beta": 2,
+      "is_experiment": true,
+      "created_at": "2026-04-12T21:42:31.508Z",
+      "run_count": 1,
+      "last_used": "2026-04-13T19:56:36.236Z",
+      "name": "Hard Stat — Cinematic — Theatrical Void"
+    },
+    {
+      "id": "strat-49da6399-e209-4c1c-8556-8bb9da4dc6ce",
+      "hook_formula": "Hard Stat",
+      "tone": "Cinematic",
+      "visual_theme": "Director's Cut",
+      "language_mode": "Arabic",
+      "alpha": 2,
+      "beta": 2,
+      "is_experiment": true,
+      "created_at": "2026-04-13T19:56:36.236Z",
+      "run_count": 0,
+      "last_used": null,
+      "name": "hard_stat_cinematic_director_s_cut_Arabic"
+    },
+    {
+      "id": "strat-1e704b89-50a7-4aa1-9d0c-c979080a4c04",
+      "hook_formula": "Contrast Setup",
+      "tone": "Authority",
+      "visual_theme": "Neon Lens",
+      "language_mode": "Bilingual",
+      "alpha": 2,
+      "beta": 2,
+      "is_experiment": true,
+      "created_at": "2026-04-13T20:08:56.761Z",
+      "run_count": 0,
+      "last_used": null,
+      "name": "contrast_setup_authority_neon_lens_Bilingual"
+    }
+  ],
+  "audit_trail": [
+    {
+      "postId": "0xtWQqzCpAtOIVP4CUZf",
+      "strategyId": "strat-60e1c040-89d2-4438-9d03-67e34a5f585f",
+      "score": 1,
+      "is_experiment": true,
+      "updatedAt": "2026-04-13T20:08:56.754Z",
+      "source": "observer"
+    }
+  ]
+}

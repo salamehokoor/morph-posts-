@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Morph Studio — Architecture of Cinematic Sound Design in 3D Environments</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #050505; font-family: 'Inter', 'Helvetica Neue', Helvetica, sans-serif; }
+
+  .slide {
+    width: 1080px;
+    height: 1350px;
+    position: relative;
+    overflow: hidden;
+    background: #050505;
+  }
+
+  /* Cyberpunk loading bar — every slide */
+  .loadbar {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, #00F0FF, #8A2BE2, #00F0FF);
+    background-size: 200%;
+    animation: loadbar 2s linear infinite;
+    z-index: 100;
+  }
+  @keyframes loadbar { 0% { background-position: 0%; } 100% { background-position: 200%; } }
+
+  /* Glassmorphism panel */
+  .glass {
+    backdrop-filter: blur(12px);
+    background: rgba(5,5,5,0.55);
+    border: 1px solid rgba(0,240,255,0.1);
+    border-radius: 16px;
+  }
+
+  /* Decorative lens rings */
+  .lens-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0,240,255,0.1);
+    pointer-events: none;
+    animation: ring-pulse 6s ease-in-out infinite;
+  }
+  .lens-ring-2 { animation-delay: 1.5s; }
+  .lens-ring-3 { animation-delay: 3s; }
+  @keyframes ring-pulse {
+    0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.55; transform: translate(-50%, -50%) scale(1.03); }
+  }
+
+  /* Radial glow from center */
+  .lens-glow {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,240,255,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  /* Slide tag */
+  .slide-tag {
+    position: absolute;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: rgba(0,240,255,0.45);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* Cyan line divider */
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, #00F0FF, transparent);
+    margin: 24px 0;
+  }
+  .divider-center { margin: 24px auto; }
+
+  /* Number badge */
+  .num-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,240,255,0.4);
+    color: #00F0FF;
+    font-size: 14px;
+    font-weight: 700;
+    margin-left: 20px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- SLIDE 1 — HOOK — Arabic Fusha — Logo Header                 -->
+<!-- Strategy: Contrast Setup · Theme: Neon Lens                  -->
+<!-- ============================================================ -->
+<div class="slide">
+  <!-- Background radial glow -->
+  <div class="lens-glow" style="width:900px;height:900px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+
+  <!-- Decorative lens rings (centered) -->
+  <div class="lens-ring" style="width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="lens-ring lens-ring-2" style="width:520px;height:520px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="lens-ring lens-ring-3" style="width:340px;height:340px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+
+  <!-- Lense brand mark — focal element -->
+  <img src="assets/lense.png" style="position:absolute;width:380px;height:380px;top:50%;left:50%;transform:translate(-50%,-58%);object-fit:contain;opacity:0.18;" />
+
+  <!-- Primary Logo — header -->
+  <img src="assets/logo.png" class="logo" style="position:absolute;top:48px;right:48px;width:160px;height:auto;object-fit:contain;" />
+
+  <!-- Slide tag -->
+  <span class="slide-tag" style="bottom:80px;left:48px;">Morph Studio — Sound Architecture</span>
+
+  <!-- Main content -->
+  <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 80px 120px;">
+    <div class="glass" style="padding:60px 64px;text-align:center;max-width:920px;width:100%;">
+      <!-- Contrast line A -->
+      <p style="font-size:28px;font-weight:300;color:rgba(255,255,255,0.45);letter-spacing:2px;margin-bottom:32px;line-height:1.5;">
+        الصوت العادي يملأ الفراغ
+      </p>
+
+      <!-- Cyan divider centered -->
+      <div style="width:80px;height:2px;background:linear-gradient(90deg,transparent,#00F0FF,transparent);margin:0 auto 32px;"></div>
+
+      <!-- Contrast line B — Hero headline -->
+      <h1 style="font-size:88px;font-weight:900;color:#FFFFFF;line-height:1.1;margin-bottom:32px;">
+        البنية الصوتية<br/>تصنع الواقع
+      </h1>
+
+      <div style="width:80px;height:2px;background:linear-gradient(90deg,transparent,#00F0FF,transparent);margin:0 auto 32px;"></div>
+
+      <!-- Subtext -->
+      <p style="font-size:24px;font-weight:400;color:#00F0FF;letter-spacing:3px;">
+        بنية تحتية رقمية للإدراك الحسي
+      </p>
+    </div>
+  </div>
+
+  <div class="loadbar"></div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SLIDE 2 — PROBLEM — English · LTR                           -->
+<!-- ============================================================ -->
+<div class="slide" dir="ltr" lang="en">
+  <!-- Background noise / scan lines via gradient -->
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,240,255,0.015) 2px,rgba(0,240,255,0.015) 4px);pointer-events:none;"></div>
+
+  <!-- Lens rings top-right -->
+  <div class="lens-ring" style="width:600px;height:600px;top:-100px;left:-150px;transform:none;"></div>
+  <div class="lens-ring lens-ring-2" style="width:400px;height:400px;top:-50px;left:-80px;transform:none;"></div>
+  <div class="lens-glow" style="width:700px;height:700px;top:-200px;left:-300px;background:radial-gradient(circle,rgba(0,240,255,0.05) 0%,transparent 65%);"></div>
+
+  <!-- Lense mark — corner -->
+  <img src="assets/lense.png" style="position:absolute;width:280px;height:280px;bottom:120px;right:60px;object-fit:contain;opacity:0.15;" />
+
+  <!-- Slide tag -->
+  <span class="slide-tag" style="top:48px;left:48px;letter-spacing:5px;">02 / 06 — The Problem</span>
+
+  <!-- Content -->
+  <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:80px 80px 100px;">
+    <p style="font-size:13px;letter-spacing:6px;color:#00F0FF;text-transform:uppercase;font-weight:600;margin-bottom:32px;">
+      The Invisible Failure
+    </p>
+
+    <h2 style="font-size:90px;font-weight:900;color:#FFFFFF;line-height:1.05;margin-bottom:48px;max-width:820px;">
+      3D Visuals.<br/>
+      <span style="color:#00F0FF;">Broken</span><br/>
+      Sound.
+    </h2>
+
+    <div style="width:60px;height:2px;background:#00F0FF;margin-bottom:40px;"></div>
+
+    <div class="glass" style="padding:40px 48px;max-width:820px;">
+      <p style="font-size:32px;font-weight:300;color:rgba(255,255,255,0.85);line-height:1.65;">
+        Most 3D environments achieve visual perfection. The moment sound breaks spatial logic — the illusion collapses.
+      </p>
+      <p style="font-size:26px;font-weight:400;color:#00F0FF;margin-top:24px;line-height:1.5;">
+        Flat audio in dimensional space is not a minor flaw. It is a fundamental architectural failure.
+      </p>
+    </div>
+  </div>
+
+  <div class="loadbar"></div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SLIDE 3 — ARCHITECTURE LAYERS — Arabic Fusha                 -->
+<!-- ============================================================ -->
+<div class="slide">
+  <!-- Vertical neon accent line -->
+  <div style="position:absolute;top:0;right:120px;width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(0,240,255,0.2),transparent);pointer-events:none;"></div>
+
+  <!-- Lense mark — background center -->
+  <img src="assets/lense.png" style="position:absolute;width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%);object-fit:contain;opacity:0.08;" />
+
+  <div class="lens-glow" style="width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+
+  <!-- Slide tag -->
+  <span class="slide-tag" style="top:48px;left:48px;">03 / 06 — المعمارية الصوتية</span>
+
+  <!-- Content -->
+  <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:80px 80px 100px;">
+    <p style="font-size:13px;letter-spacing:6px;color:#00F0FF;text-transform:uppercase;font-weight:600;margin-bottom:28px;text-align:right;">
+      البنية التحتية الرقمية للصوت
+    </p>
+    <h2 style="font-size:78px;font-weight:900;color:#FFFFFF;line-height:1.1;margin-bottom:48px;text-align:right;">
+      طبقات البنية<br/>الصوتية السينمائية
+    </h2>
+
+    <!-- Layer 1 -->
+    <div class="glass" style="padding:28px 40px;margin-bottom:20px;display:flex;align-items:center;justify-content:flex-end;">
+      <div style="text-align:right;flex:1;">
+        <p style="font-size:32px;font-weight:700;color:#FFFFFF;margin-bottom:6px;">الصدى المكاني</p>
+        <p style="font-size:22px;font-weight:300;color:rgba(255,255,255,0.6);">تشكيل هوية الفضاء وعمقه الصوتي</p>
+      </div>
+      <div class="num-badge">١</div>
+    </div>
+
+    <!-- Layer 2 -->
+    <div class="glass" style="padding:28px 40px;margin-bottom:20px;display:flex;align-items:center;justify-content:flex-end;">
+      <div style="text-align:right;flex:1;">
+        <p style="font-size:32px;font-weight:700;color:#FFFFFF;margin-bottom:6px;">التموضع الثنائي</p>
+        <p style="font-size:22px;font-weight:300;color:rgba(255,255,255,0.6);">وضع المصادر الصوتية بدقة جراحية في الفضاء</p>
+      </div>
+      <div class="num-badge">٢</div>
+    </div>
+
+    <!-- Layer 3 -->
+    <div class="glass" style="padding:28px 40px;display:flex;align-items:center;justify-content:flex-end;">
+      <div style="text-align:right;flex:1;">
+        <p style="font-size:32px;font-weight:700;color:#FFFFFF;margin-bottom:6px;">التصيير المحيطي الكامل</p>
+        <p style="font-size:22px;font-weight:300;color:rgba(255,255,255,0.6);">بناء الكون الصوتي في كرة ثلاثية الأبعاد</p>
+      </div>
+      <div class="num-badge">٣</div>
+    </div>
+  </div>
+
+  <div class="loadbar"></div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SLIDE 4 — HRTF DEEP DIVE — English · LTR                    -->
+<!-- ============================================================ -->
+<div class="slide" dir="ltr" lang="en">
+  <!-- Horizontal scan line -->
+  <div style="position:absolute;top:50%;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,240,255,0.15),transparent);pointer-events:none;"></div>
+
+  <!-- Lens rings bottom-right -->
+  <div class="lens-ring" style="width:700px;height:700px;bottom:-200px;right:-200px;transform:none;"></div>
+  <div class="lens-ring lens-ring-2" style="width:480px;height:480px;bottom:-120px;right:-120px;transform:none;"></div>
+  <div class="lens-glow" style="width:700px;height:700px;bottom:-250px;right:-300px;background:radial-gradient(circle,rgba(0,240,255,0.07) 0%,transparent 65%);"></div>
+
+  <!-- Lense mark top-left -->
+  <img src="assets/lense.png" style="position:absolute;width:240px;height:240px;top:80px;left:60px;object-fit:contain;opacity:0.14;" />
+
+  <!-- Slide tag -->
+  <span class="slide-tag" style="top:48px;right:48px;">04 / 06 — Technical Core</span>
+
+  <!-- Content -->
+  <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:80px 80px 100px;">
+    <!-- Technical label -->
+    <p style="font-size:13px;letter-spacing:6px;color:#00F0FF;text-transform:uppercase;font-weight:600;margin-bottom:28px;">
+      Spatial Hearing Science
+    </p>
+
+    <h2 style="font-size:84px;font-weight:900;color:#FFFFFF;line-height:1.05;margin-bottom:16px;">
+      HRTF
+    </h2>
+    <p style="font-size:30px;font-weight:300;color:rgba(255,255,255,0.5);margin-bottom:48px;letter-spacing:2px;">
+      The Anatomy of Directional Audio
+    </p>
+
+    <div style="width:60px;height:2px;background:#00F0FF;margin-bottom:48px;"></div>
+
+    <div class="glass" style="padding:44px 52px;max-width:860px;">
+      <p style="font-size:33px;font-weight:300;color:rgba(255,255,255,0.85);line-height:1.65;margin-bottom:28px;">
+        Head-Related Transfer Functions model how your skull, ears, and anatomy transform directional sound into neural signal.
+      </p>
+      <div style="width:100%;height:1px;background:rgba(0,240,255,0.12);margin-bottom:28px;"></div>
+      <p style="font-size:28px;font-weight:600;color:#00F0FF;line-height:1.5;">
+        Without HRTF calibration — 3D audio is directionally blind.
+      </p>
+    </div>
+  </div>
+
+  <div class="loadbar"></div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SLIDE 5 — AMBISONICS — Arabic Fusha                          -->
+<!-- ============================================================ -->
+<div class="slide">
+  <!-- Large central lens glow -->
+  <div class="lens-glow" style="width:1000px;height:1000px;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(0,240,255,0.07) 0%,transparent 60%);"></div>
+
+  <!-- Lens rings -->
+  <div class="lens-ring" style="width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="lens-ring lens-ring-2" style="width:560px;height:560px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+
+  <!-- Lense mark — prominent glowing focal -->
+  <img src="assets/lense.png" style="position:absolute;width:440px;height:440px;top:50%;left:50%;transform:translate(-50%,-60%);object-fit:contain;opacity:0.22;filter:drop-shadow(0 0 40px rgba(0,240,255,0.3));" />
+
+  <!-- Slide tag -->
+  <span class="slide-tag" style="top:48px;left:48px;">05 / 06 — التصيير الأمبيسوني</span>
+
+  <!-- Content -->
+  <div style="position:absolute;bottom:80px;left:64px;right:64px;">
+    <div class="glass" style="padding:52px 60px;text-align:right;">
+      <p style="font-size:13px;letter-spacing:6px;color:#00F0FF;text-transform:uppercase;font-weight:600;margin-bottom:24px;">
+        الذكاء الاصطناعي الفائق للصوت
+      </p>
+      <h2 style="font-size:72px;font-weight:900;color:#FFFFFF;line-height:1.1;margin-bottom:32px;">
+        الأمبيسونيكس:<br/>الكون الصوتي الكامل
+      </h2>
+      <div style="width:60px;height:2px;background:linear-gradient(90deg,transparent,#00F0FF);margin:0 0 32px auto;"></div>
+      <p style="font-size:28px;font-weight:300;color:rgba(255,255,255,0.8);line-height:1.7;">
+        تقنية الأمبيسونيكس تُعيد بناء الحقل الصوتي بالكامل — ليس قناةً واحدة، بل كون صوتي كروي يمتد في الفضاء الرقمي بلا حدود.
+      </p>
+      <p style="font-size:24px;font-weight:500;color:#00F0FF;margin-top:24px;">
+        هذا هو التحويل الجذري للإدراك الحسي الرقمي.
+      </p>
+    </div>
+  </div>
+
+  <div class="loadbar"></div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SLIDE 6 — CTA — Arabic Fusha — Logo Footer                  -->
+<!-- ============================================================ -->
+<div class="slide">
+  <!-- Full-bleed radial glow — cinematic spotlight from top -->
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%, rgba(0,240,255,0.09) 0%, transparent 60%);pointer-events:none;"></div>
+
+  <!-- Top horizontal accent line -->
+  <div style="position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,240,255,0.3),transparent);"></div>
+
+  <!-- Lens rings — very subtle, full backdrop -->
+  <div class="lens-ring" style="width:900px;height:900px;top:50%;left:50%;transform:translate(-50%,-50%);border-color:rgba(0,240,255,0.06);"></div>
+  <div class="lens-ring lens-ring-2" style="width:650px;height:650px;top:50%;left:50%;transform:translate(-50%,-50%);border-color:rgba(0,240,255,0.06);"></div>
+
+  <!-- Lense mark — large watermark, centered -->
+  <img src="assets/lense.png" style="position:absolute;width:520px;height:520px;top:50%;left:50%;transform:translate(-50%,-50%);object-fit:contain;opacity:0.06;" />
+
+  <!-- Slide tag -->
+  <span class="slide-tag" style="top:48px;left:48px;">06 / 06 — CTA</span>
+
+  <!-- Main content -->
+  <div style="position:absolute;top:0;left:0;right:0;bottom:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px;">
+    <div style="text-align:center;max-width:880px;">
+      <p style="font-size:13px;letter-spacing:7px;color:#00F0FF;text-transform:uppercase;font-weight:600;margin-bottom:40px;">
+        Morph Studio
+      </p>
+
+      <h2 style="font-size:96px;font-weight:900;color:#FFFFFF;line-height:1.05;margin-bottom:32px;">
+        صمّم<br/>بنيتك الصوتية
+      </h2>
+
+      <div style="width:80px;height:2px;background:linear-gradient(90deg,transparent,#00F0FF,transparent);margin:0 auto 40px;"></div>
+
+      <div class="glass" style="padding:40px 52px;margin-bottom:48px;">
+        <p style="font-size:28px;font-weight:300;color:rgba(255,255,255,0.8);line-height:1.7;">
+          Morph Studio تُهندس تجارب صوتية سينمائية تُحوّل البيئات الرقمية إلى عوالم تُدرك بالحواس كاملاً.
+        </p>
+      </div>
+
+      <!-- CTA Button -->
+      <div style="display:inline-block;padding:24px 64px;border:1px solid #00F0FF;border-radius:8px;position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,240,255,0.08),transparent);"></div>
+        <span style="font-size:26px;font-weight:700;color:#00F0FF;letter-spacing:3px;position:relative;z-index:1;">
+          ابدأ التحويل الجذري الآن
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Logo — footer -->
+  <img src="assets/logo.png" style="position:absolute;bottom:52px;left:50%;transform:translateX(-50%);width:200px;height:auto;object-fit:contain;" />
+
+  <div class="loadbar"></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+  "version": "10.0",
+  "system_entropy": 0.8,
+  "mode": "RESEARCH",
+  "lowSignalWarning": true,
+  "contexts": {
+    "active": {
+      "alpha_sum": 10,
+      "beta_sum": 10
+    }
+  },
+  "strategy_pool": [
+    {
+      "id": "strat-001",
+      "name": "Identity Threat — Ruthless — Neon Glitch",
+      "hook_formula": "Identity Threat",
+      "tone": "Ruthless",
+      "visual_theme": "Neon Glitch",
+      "alpha": 2,
+      "beta": 2,
+      "is_experiment": false,
+      "created_at": "2026-04-12T00:00:00.000Z",
+      "run_count": 1,
+      "last_used": "2026-04-13T20:17:14.974Z"
+    },
+    {
+      "id": "strat-002",
+      "name": "Hard Stat — Analytical — Dark Minimal",
+      "hook_formula": "Hard Stat",
+      "tone": "Analytical",
+      "visual_theme": "Dark Minimal",
+      "alpha": 2,
+      "beta": 2,
+      "is_experiment": false,
+      "created_at": "2026-04-12T00:00:00.000Z",
+      "run_count": 0,
+      "last_used": null
+    },
+    {
+      "id": "strat-003",
+      "name": "Contrast Setup — Narrative — Cyberpunk Grid",
+      "hook_formula": "Contrast Setup",
+      "tone": "Narrative",
+      "visual_theme": "Cyberpunk Grid",
+      "alpha": 2,
+      "beta": 2,
+      "is_experiment": false,
+      "created_at": "2026-04-12T00:00:00.000Z",
+      "run_count": 0,
+      "last_used": null
+    },
+    {
+      "id": "strat-004",
+      "name": "Damning Question — Ruthless — Void Cinematic",
+      "hook_formula": "Damning Question",
+      "tone": "Ruthless",
+      "visual_theme": "Void Cinematic",
+      "alpha": 2,
+      "beta": 2,
+      "is_experiment": false,
+      "created_at": "2026-04-12T00:00:00.000Z",
+      "run_count": 0,
+      "last_used": null
+    },
+    {
+      "id": "strat-005",
+      "name": "Identity Threat — Analytical — Cyberpunk Grid",
+      "hook_formula": "Identity Threat",
+      "tone": "Analytical",
+      "visual_theme": "Cyberpunk Grid",
+      "alpha": 2,
+      "beta": 2,
+      "is_experiment": false,
+      "created_at": "2026-04-12T00:00:00.000Z",
+      "run_count": 0,
+      "last_used": null
+    },
+    {
+      "id": "strat-60d2fa15-e456-4260-8bfa-4a0c82bff110",
+      "hook_formula": "Identity Threat",
+      "tone": "Narrative",
+      "visual_theme": "Neon Glitch",
+      "language_mode": "Arabic",
+      "alpha": 2,
+      "beta": 2,
+      "is_experiment": true,
+      "created_at": "2026-04-13T20:17:14.974Z",
+      "run_count": 0,
+      "last_used": null,
+      "name": "identity_threat_narrative_neon_glitch_Arabic"
+    }
+  ],
+  "audit_trail": []
+}

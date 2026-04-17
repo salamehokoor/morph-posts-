@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node scripts/render.js)",
+      "Bash(node runPipeline.js --subject \"using claude ai to replace an entire marketing department\")",
+      "Bash(node scripts/pushToFirebase.js)"
+    ]
+  }
+}
